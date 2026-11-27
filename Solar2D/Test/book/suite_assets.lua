@@ -2,7 +2,7 @@ local M = require("Test.base_suite").new()
 
 local helper = require("Test.helper")
 
-local _TMP = "/Users/ymmtny/Documents/GitHub/kwik-visual-code/develop/Solar2D/kwik-editor-proj/tmp"
+local _TMP = "<PATH_TO_HOME>/Documents/GitHub/kwik-visual-code/develop/Solar2D/kwik-editor-proj/tmp"
 
 function M.xtest_click_assetIcon()
     M.selectors.componentSelector.iconHander()

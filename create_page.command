@@ -4,8 +4,8 @@ SCRIPT_DIR=$(cd $(dirname $0); pwd)
 
 dst=Solar2D
 book=mybook
-newIndex=/Users/ymmtny/Library/Application\ Support/Corona\ Simulator/.-454202B18A2EC19B0E6BDAED40A4821C/tmp/App/mybook/index.lua
-newPageIndex=/Users/ymmtny/Library/Application\ Support/Corona\ Simulator/.-454202B18A2EC19B0E6BDAED40A4821C/tmp/App/mybook/components/page6/index.lua
+newIndex=<PATH_TO_HOME>/Library/Application\ Support/Corona\ Simulator/.-454202B18A2EC19B0E6BDAED40A4821C/tmp/App/mybook/index.lua
+newPageIndex=<PATH_TO_HOME>/Library/Application\ Support/Corona\ Simulator/.-454202B18A2EC19B0E6BDAED40A4821C/tmp/App/mybook/components/page6/index.lua
 page=page6
 
 cd $dst/App/$book

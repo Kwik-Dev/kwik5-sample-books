@@ -38,7 +38,7 @@ cd Solar2D
 - Syntax:
   - `solar2d://open?url=file://<absolute-path-to-main.lua>&skin=<skin-name>`
 - Example:
-  - `solar2d://open?url=file://C:/Users/ymmtny/Documents/GitHub/kwik5-project-template/Solar2D/main.lua&skin=KwikEditorLandscape`
+  - `solar2d://open?url=file://<PATH_TO_HOME>/Documents/GitHub/kwik5-project-template/Solar2D/main.lua&skin=KwikEditorLandscape`
 
 ### Other helper scripts (names only)
 - `.command` scripts exist at repo root and in `Scripts/`, `UXP/`, `Solar2D/` (e.g., `create_page.command`, `rename_layer.command`, `delete_pages.command`).
