@@ -1,0 +1,116 @@
+name: Create Release
+on:
+  push:
+    branches:
+    - main
+  workflow_dispatch:
+
+env:
+  CCX_Dir: kwik-exporter
+  CCX_NAME: com.kwiksher.kwik5
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+
+    - name: checkout
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: restore timestamps
+      uses: chetan/git-restore-mtime-action@v2
+      with:
+        ref: dist
+
+    - name: Set Time
+      env:
+        TZ: 'Asia/Tokyo'
+      run: |
+          echo "CURRENT_DATETIME=$(date +'%Y%m%d-%H%M')" >> $GITHUB_ENV
+          echo "modification_time_framework=$(date -r Solar2D  +'%Y%m%d-%H%M')" >>$GITHUB_ENV
+          echo "modification_time_template=$(date -r Solar2D/template  +'%Y%m%d-%H%M')" >>$GITHUB_ENV
+          echo "modification_time_editor=$(date -r Solar2D/editor  +'%Y%m%d-%H%M')" >>$GITHUB_ENV
+          echo "modification_time_exporter=$(date -r UXP/kwik-exporter  +'%Y%m%d-%H%M')" >>$GITHUB_ENV
+
+
+    - name: Set Filename
+      run: |
+        echo "RELEASE_FILENAME=release_${{ env.CURRENT_DATETIME }}.zip" >> $GITHUB_ENV
+        echo "RELEASE_FILENAME_framework=framework_${{ env.modification_time_framework }}.zip" >> $GITHUB_ENV
+        echo "RELEASE_FILENAME_template=template_${{ env.modification_time_template }}.zip" >> $GITHUB_ENV
+        echo "RELEASE_FILENAME_editor=editor_${{ env.modification_time_editor }}.zip" >> $GITHUB_ENV
+        echo "RELEASE_FILENAME_exporter=exporter_${{ env.modification_time_exporter }}.zip" >> $GITHUB_ENV
+
+    - name: Archive Release exporter
+      uses: TheDoctor0/zip-release@0.7.6
+      with:
+        type: 'zip'
+        directory: UXP
+        path: kwik-exporter
+        filename: ${{ env.RELEASE_FILENAME_exporter }}
+        exclusions: '*.git*'
+
+    - name: copy for ccx
+      run: |
+        cd UXP
+        source ./copy_photoshop.command
+        source ./copy_solar2d.command
+
+    - name: Rename for ccx
+      run: |
+        cd UXP
+        mv ${{env.CCX_Dir}} ${{env.CCX_NAME}}
+
+    - name: Archive Release exporter ccx
+      uses: TheDoctor0/zip-release@0.7.6
+      with:
+        type: 'zip'
+        directory: UXP
+        path:  ${{env.CCX_NAME}}
+        filename: ${{ env.CCX_NAME}}.exporter_PS.ccx
+        exclusions: '*.git*'
+
+    - name: Archive Release framework
+      uses: TheDoctor0/zip-release@0.7.6
+      with:
+        type: 'zip'
+        directory: Solar2D
+        path: .
+        filename: ${{ env.RELEASE_FILENAME_framework }}
+        exclusions: '*.git* /*template/* /*editor/* /*App/* /*AndroidResources/* /*en.lproj/* /*Images.xcassets/* /*models/* /*plugin/* /*server/* /*template/* /*test/* .DS_Store build.settings config.lua create_dummy_images.command Icon-osx.icns Icon-win32.ico /*LaunchScreen.storyboardc/* License.md main.lua main.lua.debug mySplashScreen.png README.md tmp.log'
+
+    - name: Archive Release template
+      uses: TheDoctor0/zip-release@0.7.6
+      with:
+        type: 'zip'
+        directory: Solar2D
+        path: template
+        filename: ${{ env.RELEASE_FILENAME_template }}
+        exclusions: '*.git*'
+
+    - name: Archive Release editor
+      uses: TheDoctor0/zip-release@0.7.6
+      with:
+        type: 'zip'
+        directory: Solar2D
+        path: editor
+        filename: ${{ env.RELEASE_FILENAME_editor }}
+        exclusions: '*.git*'
+
+    - name: Create Release
+      id: create_release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: ${{ env.CURRENT_DATETIME }}
+        name: ${{ env.CURRENT_DATETIME }}
+        draft: false
+        prerelease: false
+        files: |
+          Solar2D/*.zip
+          UXP/*.zip
+          UXP/*.ccx
+
