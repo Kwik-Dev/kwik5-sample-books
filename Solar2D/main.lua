@@ -1,15 +1,6 @@
 local env = require("env")
 
 
---env.book = "BTree_test"
---env.page = "animation"
---env.page = "button"
---env.page = "narration"
-
---env.book = "TheLastSpark"
---env.page = "forest"
---env.page = "cabin"
-
 env.book = "book"
 env.page = "landscape"
 
