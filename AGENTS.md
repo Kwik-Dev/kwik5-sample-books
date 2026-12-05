@@ -44,9 +44,15 @@ cd Solar2D
 - `.command` scripts exist at repo root and in `Scripts/`, `UXP/`, `Solar2D/` (e.g., `create_page.command`, `rename_layer.command`, `delete_pages.command`).
 - Behavior and parameters for these are not documented in-tree beyond `Scripts/readme.md`.
 
-## CI / release packaging (from `.github/workflows/*`)
-- `release.yaml` packages zip artifacts for `Solar2D/` and `UXP/kwik-exporter` using `TheDoctor0/zip-release`, then publishes a GitHub release.
-- `kwik-base-proj.yaml` copies Solar2D and Photoshop folders into `kwik5-project-template` and pushes to `kwiksher/kwik5-project-template`.
+## CI — there is none, on purpose
+- This repository is **cloned and used**, not consumed as an artifact: the sample books are fixtures a
+  reader opens in the Simulator. Nothing here is published, so there is no workflow to run.
+- `.github/workflows/` used to hold two copies of other repositories' release jobs — `release.yaml`
+  (zip the Solar2D tree and the exporter bundle, publish a release) and `kwik-base-proj.yaml` (push a
+  `base-proj` tree into `kwik5-project-template`). Both were deleted in 2026-12: they belonged to
+  `Kwik-Dev/kwik5-exporter` and `Kwik-Dev/kwik5-plugin`, and `base-proj` stopped being a push target
+  (`Kwik-Dev/kwik5-siteground` `docs/ci-and-deploy.md` §9.3). Do not re-add them here.
+- The gate is a person running a book: `kwik run <book>/Solar2D/main.lua` (see `CONTRIBUTING.md`).
 
 ## Code organization patterns (observed)
 - Page components use a model table and `controller.scene` constructor:
@@ -65,7 +71,7 @@ cd Solar2D
 ## Gotchas / notes
 - Multiple entrypoints (`Solar2D/main.lua` and `Solar2D/App/main.lua`) exist; ensure changes target the right one for your workflow.
 - `env.mode` toggles behavior (development/debug/production/behaviorTree) in `Solar2D/main.lua`.
-- Some workflows expect `UXP/copy_solar2d.command` and `UXP/copy_photoshop.command` to exist and be executable.
+- `UXP/copy_solar2d.command` and `UXP/copy_photoshop.command` copy the two trees into the exporter package; they are run by hand now that no workflow calls them.
 
 ## GitButler MCP
 
