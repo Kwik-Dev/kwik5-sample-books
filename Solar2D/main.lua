@@ -86,7 +86,10 @@ if env.mode == "development" or env.mode == "debug" then
     language = "", -- empty string "" is for a single language project
     position = {x = 0, y = 0},
     gotoLastBook = false,
-    unitTest = true,
+    -- Unit testing is off for the whole catalogue: the runner in Test/index.lua picks a
+    -- suite by book/page, and a matching suite drives the editor (selectors, tool panels)
+    -- the moment that page shows. Flip this back to true to run the suites.
+    unitTest = false,
     httpServer = false,
     scale      = 1,
     showPageName = true,
